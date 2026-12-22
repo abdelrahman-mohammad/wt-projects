@@ -1,0 +1,17 @@
+{
+  "name": "wt-projects",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project tabs for Windows Terminal: a nested new-tab menu built from a list of folders.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node sync.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  }
+}

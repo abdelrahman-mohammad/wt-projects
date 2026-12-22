@@ -1,0 +1,16 @@
+{
+    "command": "claude",
+    "menuIcon": "\uE8B7",
+    "defaultIcon": "\uE943",
+    "menu": [
+        { "name": "Website", "path": "%USERPROFILE%/code/website", "icon": "icons/website.png" },
+        { "folder": "Client work", "icon": "\uE821", "entries": [
+            { "name": "Client work", "path": "D:/clients" },
+            { "separator": true },
+            { "subfolders": "D:/clients", "exclude": ["archive"], "names": { "acme-web": "Acme" } }
+        ] },
+        { "folder": "Game", "entries": [
+            { "subfolders": "%USERPROFILE%/code/game", "prefix": "Game " }
+        ] }
+    ]
+}
