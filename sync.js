@@ -126,7 +126,9 @@ function build(entries, inherited) {
       for (const d of fs.readdirSync(root, { withFileTypes: true })) {
         if (!d.isDirectory() || SKIPPED_DIR.test(d.name) || skip.has(d.name.toLowerCase())) continue;
         const name = (e.prefix || "") + ((e.names || {})[d.name] || d.name);
-        out.push(profileEntry(name, `${e.subfolders}/${d.name}`, null, e.icon || inherited));
+        const own = e.icons?.replaceAll("*", d.name);
+        const ownIcon = own && fs.existsSync(iconValue(own)) ? own : null;
+        out.push(profileEntry(name, `${e.subfolders}/${d.name}`, ownIcon, e.icon || inherited));
       }
     } else out.push(profileEntry(e.name, e.path, e.icon, inherited));
   }

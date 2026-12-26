@@ -42,7 +42,7 @@ Terminal reloads its settings by itself. Update with `git pull`, then use "Refre
 | --- | --- |
 | `{ "name", "path", "icon"? }` | One project. |
 | `{ "folder", "icon"?, "entries" }` | A submenu. Its icon is the default for the projects in it. An empty submenu is left out. |
-| `{ "subfolders", "exclude"?, "names"?, "prefix"?, "icon"? }` | One project per subfolder. Folders that start with `.` or `_` are skipped. `names` maps a folder name to a display name; `prefix` goes before every name. |
+| `{ "subfolders", "exclude"?, "names"?, "prefix"?, "icon"?, "icons"? }` | One project per subfolder. Folders that start with `.` or `_` are skipped. `names` maps a folder name to a display name; `prefix` goes before every name. `icons` is an image path where `*` stands for the folder name, such as `"icons/game-*.png"`; a folder with no such image gets its usual icon. |
 | `{ "separator": true }` | A line. Sorting does not move entries across it, so an entry above it stays on top. |
 
 An icon is an image file (`.png`, `.ico`, `.jpg`) or one character of the Segoe Fluent Icons font, such as `"\uE8B7"`.

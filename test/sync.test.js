@@ -87,6 +87,16 @@ test("a rerun changes nothing, and a removed project loses its profile", (t) => 
   assert.deepEqual(box.read().profiles.list.map((x) => x.name), ["Mine", "A"]);
 });
 
+test("icons gives each subfolder its own image, and skips one that does not exist", (t) => {
+  const box = sandbox([]);
+  t.after(box.cleanup);
+  fs.writeFileSync(path.join(box.dir, "g-web.png"), "");
+  box.write([{ subfolders: p(box.dir, "group"), icons: "g-*.png", icon: "\uE8B7" }]);
+  assert.equal(box.run().status, 0);
+  const icons = Object.fromEntries(box.read().profiles.list.slice(1).map((x) => [x.name, x.icon]));
+  assert.deepEqual(icons, { web: path.join(box.dir, "g-web.png"), zeta: "\uE8B7" });
+});
+
 test("--dry-run prints the menu and writes nothing", (t) => {
   const box = sandbox([]);
   t.after(box.cleanup);
